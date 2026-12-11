@@ -1,0 +1,1615 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Cantika!</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --pink: #f4a6bd;
+    --pink-dark: #dc7899;
+    --pink-light: #fff0f5;
+    --cream: #fffaf8;
+    --text: #654653;
+    --white: #ffffff;
+    --shadow: 0 12px 35px rgba(180, 100, 130, .13);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+    transition: .3s;
+}
+
+body.dark {
+    --cream: #241c27;
+    --pink-light: #392936;
+    --text: #ffe5ef;
+    --white: #332633;
+    --shadow: 0 12px 35px rgba(0, 0, 0, .25);
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+section {
+    padding: 75px 20px;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: clamp(28px, 5vw, 42px);
+    color: var(--pink-dark);
+}
+
+.section-title p {
+    margin-top: 10px;
+    opacity: .8;
+}
+
+.btn {
+    border: none;
+    background: var(--pink-dark);
+    color: white;
+    padding: 13px 23px;
+    border-radius: 30px;
+    font-weight: 700;
+    transition: .3s;
+    box-shadow: var(--shadow);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    background: #c96286;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--pink-dark);
+    border: 1px solid var(--pink-dark);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 30px 20px;
+    background:
+        radial-gradient(circle at 15% 20%, #ffe0e9, transparent 30%),
+        radial-gradient(circle at 85% 80%, #fbd4e1, transparent 30%),
+        var(--cream);
+}
+
+.hero-content {
+    max-width: 750px;
+    z-index: 2;
+}
+
+.hero .small {
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--pink-dark);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 10vw, 85px);
+    color: var(--pink-dark);
+    margin: 15px 0;
+}
+
+.hero h2 {
+    font-size: clamp(23px, 5vw, 38px);
+    font-weight: 500;
+}
+
+.hero p {
+    max-width: 500px;
+    margin: 18px auto 28px;
+    line-height: 1.8;
+}
+
+.hero-decoration {
+    position: absolute;
+    font-size: 30px;
+    animation: float 4s ease-in-out infinite;
+}
+
+.hero-decoration.one {
+    top: 15%;
+    left: 12%;
+}
+
+.hero-decoration.two {
+    bottom: 18%;
+    right: 12%;
+    animation-delay: 1s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+}
+
+/* ENVELOPE */
+
+.envelope-section {
+    background: var(--pink-light);
+    text-align: center;
+}
+
+.envelope {
+    width: 260px;
+    height: 170px;
+    background: #e98eac;
+    margin: 35px auto;
+    position: relative;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: .4s;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 130px solid transparent;
+    border-right: 130px solid transparent;
+    border-top: 100px solid #f5b3c8;
+    transform-origin: top;
+    transition: .5s;
+    z-index: 3;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+.envelope::after {
+    content: "💌";
+    position: absolute;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 45px;
+    z-index: 4;
+}
+
+.envelope.open {
+    transform: translateY(8px);
+}
+
+.letter {
+    display: none;
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 30px;
+    background: var(--white);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    text-align: left;
+    line-height: 1.9;
+}
+
+.letter.show {
+    display: block;
+    animation: appear .7s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#typedLetter {
+    white-space: pre-wrap;
+}
+
+/* GALLERY */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.photo-card {
+    background: var(--white);
+    padding: 12px 12px 22px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    transform: rotate(-2deg);
+    transition: .3s;
+}
+
+.photo-card:nth-child(2) {
+    transform: rotate(2deg);
+}
+
+.photo-card:nth-child(3) {
+    transform: rotate(-1deg);
+}
+
+.photo-card:hover {
+    transform: translateY(-8px) rotate(0);
+}
+
+.photo-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 5px;
+    background: var(--pink-light);
+}
+
+.photo-card p {
+    text-align: center;
+    margin-top: 12px;
+    font-family: 'Playfair Display', serif;
+}
+
+.slideshow {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.slide-image {
+    width: 100%;
+    max-width: 500px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+/* TIMELINE */
+
+.timeline {
+    max-width: 650px;
+    margin: auto;
+    border-left: 3px solid var(--pink);
+    padding-left: 25px;
+}
+
+.timeline-item {
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.timeline-item::before {
+    content: "♥";
+    position: absolute;
+    left: -37px;
+    top: 0;
+    color: var(--pink-dark);
+    font-size: 20px;
+}
+
+.timeline-item h3 {
+    color: var(--pink-dark);
+    margin-bottom: 8px;
+}
+
+/* CAKE */
+
+.cake-section {
+    background: var(--pink-light);
+    text-align: center;
+}
+
+.cake {
+    font-size: 110px;
+    margin: 25px 0;
+    animation: float 3s infinite;
+}
+
+.candles {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.candle {
+    border: none;
+    background: transparent;
+    font-size: 30px;
+    margin: 5px;
+}
+
+.cake-note {
+    margin-top: 15px;
+    min-height: 28px;
+}
+
+/* QUIZ */
+
+.quiz-card {
+    background: var(--white);
+    max-width: 550px;
+    padding: 30px;
+    margin: auto;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.quiz-card h3 {
+    margin-bottom: 20px;
+}
+
+.quiz-option {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid var(--pink);
+    background: transparent;
+    color: var(--text);
+    border-radius: 12px;
+}
+
+.quiz-option:hover {
+    background: var(--pink-light);
+}
+
+#quizResult {
+    margin-top: 18px;
+    font-weight: bold;
+}
+
+/* GIFTS */
+
+.gift-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.gift {
+    background: var(--pink-light);
+    padding: 25px 10px;
+    border-radius: 18px;
+    text-align: center;
+    border: none;
+    color: var(--text);
+    font-size: 40px;
+    transition: .3s;
+}
+
+.gift:hover {
+    transform: translateY(-6px);
+}
+
+.gift p {
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.gift-result {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.8;
+    min-height: 50px;
+}
+
+/* WISHES */
+
+.wishes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.wish {
+    background: var(--pink-light);
+    padding: 16px;
+    border-radius: 14px;
+    line-height: 1.6;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 35px 20px;
+    background: var(--pink-light);
+    line-height: 1.8;
+}
+
+.dark-toggle {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 20;
+    border: none;
+    background: var(--white);
+    color: var(--text);
+    padding: 10px 15px;
+    border-radius: 25px;
+    box-shadow: var(--shadow);
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: rise 6s linear forwards;
+    z-index: 100;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* CONFETTI */
+
+.confetti {
+    position: fixed;
+    top: -15px;
+    width: 9px;
+    height: 14px;
+    z-index: 200;
+    pointer-events: none;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* PROGRESS */
+
+.progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 0;
+    background: var(--pink-dark);
+    z-index: 300;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        max-width: 350px;
+        margin: auto;
+    }
+
+    .photo-card img {
+        height: 250px;
+    }
+
+    .gift-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wishes {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 55px 18px;
+    }
+}
+
+@media print {
+    .dark-toggle, .btn, .progress {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    .letter {
+        display: block !important;
+        box-shadow: none;
+    }
+}
+
+/* ==========================================
+   CANTIKA BIRTHDAY - KAWAII DREAMY SCRAPBOOK
+========================================== */
+
+:root {
+    --pink: #f8b9ce;
+    --pink-dark: #d96f98;
+    --pink-light: #fff0f5;
+    --lavender: #e9ddff;
+    --peach: #ffdfd0;
+    --yellow: #fff0bd;
+    --cream: #fffaf3;
+    --text: #795567;
+    --white: #ffffff;
+    --shadow: 0 12px 35px rgba(195, 119, 151, .15);
+}
+
+body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* BACKGROUND */
+
+body::before {
+    content: "♡  ✿  ♡  ✧  ♡  ✿  ♡";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    color: #f5cada;
+    opacity: .17;
+    font-size: 30px;
+    letter-spacing: 35px;
+    line-height: 100px;
+    word-spacing: 25px;
+    overflow: hidden;
+}
+
+/* DARK MODE */
+
+body.dark {
+    --cream: #29212e;
+    --pink-light: #3b2c3a;
+    --text: #ffe5ef;
+    --white: #403044;
+    --lavender: #493c5d;
+    --peach: #533c42;
+    --yellow: #51462e;
+    --shadow: 0 12px 35px rgba(0,0,0,.25);
+}
+
+/* SEMUA SECTION */
+
+section {
+    padding: 90px 22px;
+    position: relative;
+}
+
+section:nth-of-type(even) {
+    background: linear-gradient(
+        135deg,
+        #fff0f5,
+        #fff9f4,
+        #f7f0ff
+    );
+}
+
+body.dark section:nth-of-type(even) {
+    background: linear-gradient(135deg, #382b3a, #30283a);
+}
+
+/* JUDUL */
+
+.section-title {
+    max-width: 650px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.section-title h2 {
+    font-size: clamp(30px, 5vw, 45px);
+    color: var(--pink-dark);
+    line-height: 1.3;
+    margin-bottom: 13px;
+}
+
+.section-title h2::after {
+    content: " ୨୧";
+    color: #c7a6e9;
+}
+
+.section-title p {
+    line-height: 1.8;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 10% 15%, #ffe0eb 0 8%, transparent 25%),
+        radial-gradient(circle at 90% 20%, #e9ddff 0 8%, transparent 25%),
+        radial-gradient(circle at 80% 90%, #ffe5d8 0 8%, transparent 25%),
+        #fffaf5;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 760px;
+    padding: 55px 35px;
+    border-radius: 45px;
+    background: rgba(255,255,255,.72);
+    border: 2px solid white;
+    box-shadow: 0 20px 55px rgba(205, 135, 165, .15);
+    backdrop-filter: blur(12px);
+}
+
+.hero .small {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 50px;
+    background: var(--pink-light);
+    color: var(--pink-dark);
+    letter-spacing: 2px;
+    font-size: 11px;
+}
+
+.hero h1 {
+    color: #d9789b;
+    font-size: clamp(48px, 9vw, 90px);
+    line-height: 1.15;
+    margin: 20px 0;
+    text-shadow: 3px 5px 0 #ffe1eb;
+}
+
+.hero h2 {
+    color: #ae7ab5;
+    font-size: clamp(22px, 4vw, 34px);
+}
+
+.hero p {
+    line-height: 2;
+    max-width: 520px;
+}
+
+.hero-decoration {
+    font-size: 45px;
+    filter: drop-shadow(0 5px 8px rgba(210,130,160,.15));
+}
+
+/* BUTTON */
+
+.btn {
+    background: linear-gradient(135deg, #f6b1c8, #dc789c);
+    color: white;
+    padding: 14px 25px;
+    border-radius: 50px;
+    border: 3px solid rgba(255,255,255,.7);
+    box-shadow: 0 8px 18px rgba(210, 120, 155, .2);
+    font-weight: bold;
+    transition: .3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 13px 25px rgba(210,120,155,.3);
+}
+
+.btn-outline {
+    color: var(--pink-dark);
+    background: white;
+    border: 2px solid var(--pink);
+}
+
+/* AMPLOP */
+
+.envelope-section {
+    background: linear-gradient(135deg, #fff0f5, #f5edff);
+}
+
+.envelope {
+    border: 7px solid white;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(200,110,145,.2);
+    transition: .4s;
+}
+
+.envelope:hover {
+    transform: translateY(-9px) rotate(-3deg);
+}
+
+.letter {
+    background: #fffdfb;
+    border: 2px dashed #efb5c9;
+    border-radius: 25px;
+    padding: 38px;
+    box-shadow: var(--shadow);
+    line-height: 2;
+}
+
+.letter h2 {
+    text-align: center;
+}
+
+/* GALERI SCRAPBOOK */
+
+.gallery-grid {
+    gap: 28px;
+    align-items: center;
+}
+
+.photo-card {
+    background: white;
+    padding: 13px 13px 25px;
+    border: 1px solid #f8dce6;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(190,110,145,.15);
+    transition: .4s ease;
+}
+
+.photo-card:nth-child(1) {
+    transform: rotate(-4deg);
+}
+
+.photo-card:nth-child(2) {
+    transform: rotate(3deg) translateY(-10px);
+}
+
+.photo-card:nth-child(3) {
+    transform: rotate(-2deg);
+}
+
+.photo-card:hover {
+    transform: translateY(-12px) rotate(0deg) scale(1.05);
+    z-index: 5;
+}
+
+.photo-card img {
+    height: 235px;
+    border-radius: 8px;
+    border: 3px solid #fff5f8;
+}
+
+.photo-card p {
+    color: #bc6f91;
+    font-size: 17px;
+    font-style: italic;
+    margin-top: 15px;
+}
+
+/* SLIDESHOW */
+
+.slideshow {
+    max-width: 650px;
+    margin: 55px auto 0;
+    padding: 30px;
+    border-radius: 30px;
+    background: white;
+    border: 2px solid #f9dce7;
+    box-shadow: var(--shadow);
+}
+
+.slideshow h3 {
+    color: var(--pink-dark);
+    font-size: 25px;
+}
+
+.slide-image {
+    border: 9px solid white;
+    outline: 2px solid #f5d2df;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+/* TIMELINE */
+
+.timeline {
+    border-left: 3px dashed #e9a4bd;
+}
+
+.timeline-item {
+    background: white;
+    padding: 23px;
+    border-radius: 20px;
+    border: 1px solid #f6dce6;
+    box-shadow: 0 8px 22px rgba(190,110,145,.09);
+    transition: .3s;
+}
+
+.timeline-item:hover {
+    transform: translateX(9px);
+}
+
+.timeline-item h3 {
+    color: #d9789b;
+    font-size: 22px;
+}
+
+/* KUE */
+
+.cake-section {
+    background: linear-gradient(135deg, #fff0f5, #fff4df, #f5efff);
+}
+
+.cake {
+    font-size: 125px;
+    filter: drop-shadow(0 12px 12px rgba(200,110,145,.15));
+}
+
+.candle {
+    transition: .3s;
+}
+
+.candle:hover {
+    transform: translateY(-7px) scale(1.2);
+}
+
+.cake-note {
+    color: var(--pink-dark);
+    font-weight: bold;
+    line-height: 1.8;
+}
+
+/* KUIS */
+
+.quiz-card {
+    background: white;
+    border: 2px solid #f8dce7;
+    border-radius: 30px;
+    padding: 38px;
+    box-shadow: var(--shadow);
+}
+
+.quiz-card h3 {
+    color: #bd6e8b;
+    font-size: 24px;
+}
+
+.quiz-option {
+    background: #fff8fb;
+    border: 2px solid #f5d8e4;
+    border-radius: 18px;
+    padding: 15px;
+    transition: .3s;
+}
+
+.quiz-option:hover {
+    background: #ffe8f0;
+    transform: translateY(-4px);
+    border-color: #dc91ad;
+}
+
+/* HADIAH */
+
+.gift-grid {
+    gap: 22px;
+}
+
+.gift {
+    background: linear-gradient(145deg, #fff, #ffe9f1);
+    border: 2px solid #f6d4e1;
+    border-radius: 25px;
+    padding: 32px 12px;
+    box-shadow: var(--shadow);
+    transition: .4s;
+}
+
+.gift:hover {
+    transform: translateY(-10px) rotate(-4deg);
+    background: #fff0f5;
+}
+
+.gift p {
+    color: #bd6e8b;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+/* PESAN KEJUTAN */
+
+#random-message .quiz-card {
+    background: linear-gradient(145deg, #fff, #fff0f5, #f5efff);
+}
+
+/* 20 WISHES */
+
+.wishes {
+    gap: 16px;
+}
+
+.wish {
+    background: linear-gradient(135deg, white, #fff0f5);
+    border: 1px solid #f5d8e4;
+    border-radius: 20px;
+    padding: 19px;
+    box-shadow: 0 7px 18px rgba(190,110,145,.08);
+    transition: .3s;
+}
+
+.wish:hover {
+    transform: translateY(-5px);
+    background: #ffe5ef;
+}
+
+/* FOOTER */
+
+footer {
+    background: linear-gradient(135deg, #f7c8d9, #ffe8ed, #e9ddff);
+    color: #80576a;
+    padding: 60px 20px;
+}
+
+footer h2 {
+    font-size: clamp(25px, 5vw, 38px);
+    margin-bottom: 15px;
+}
+
+/* DARK MODE BUTTON */
+
+.dark-toggle {
+    background: white;
+    color: #bd6e8b;
+    border: 2px solid #f6dce6;
+    padding: 12px 18px;
+    border-radius: 50px;
+    box-shadow: var(--shadow);
+    transition: .3s;
+}
+
+.dark-toggle:hover {
+    transform: scale(1.08);
+}
+
+/* PROGRESS */
+
+.progress {
+    background: linear-gradient(90deg, #f5a8c1, #c9a9ef, #f7d78e);
+    height: 5px;
+    border-radius: 20px;
+}
+
+/* HEARTS */
+
+.heart {
+    filter: drop-shadow(0 3px 5px rgba(200,100,140,.15));
+}
+
+/* RESPONSIVE HP */
+
+@media (max-width: 650px) {
+    section {
+        padding: 65px 18px;
+    }
+
+    .hero-content {
+        padding: 38px 20px;
+        border-radius: 30px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        max-width: 330px;
+        margin: auto;
+        gap: 28px;
+    }
+
+    .photo-card:nth-child(n) {
+        transform: rotate(0deg);
+    }
+
+    .photo-card img {
+        height: 250px;
+    }
+
+    .slideshow {
+        padding: 18px;
+    }
+
+    .slide-image {
+        height: 230px;
+    }
+
+    .letter {
+        padding: 25px 20px;
+    }
+
+    .quiz-card {
+        padding: 25px 18px;
+    }
+
+    .gift-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 9px;
+    }
+
+    .gift {
+        padding: 20px 5px;
+        font-size: 32px;
+    }
+
+    .gift p {
+        font-size: 12px;
+    }
+
+    .wishes {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<button class="dark-toggle" onclick="toggleDark()">🌙 Mode</button>
+
+<!-- HERO -->
+<header class="hero">
+    <div class="hero-decoration one">🌷</div>
+    <div class="hero-decoration two">💗</div>
+
+    <div class="hero-content">
+        <p class="small">A special day for someone special</p>
+        <h1>Happy Birthday!</h1>
+        <h2>Dear Cantika Intan Ivana</h2>
+        <p>
+            Hari ini adalah hari spesial untuk seseorang
+            yang selalu punya tempat tersendiri.
+            Selamat datang di usia 20 tahun, Cantik! 💗
+        </p>
+        <button class="btn" onclick="scrollToSection('envelope')">
+            Buka Kejutan 💌
+        </button>
+    </div>
+</header>
+
+<!-- ENVELOPE -->
+<section class="envelope-section" id="envelope">
+    <div class="container">
+        <div class="section-title">
+            <h2>A Little Letter For You</h2>
+            <p>Ada sesuatu yang ingin aku sampaikan...</p>
+        </div>
+
+        <div class="envelope" id="envelopeBox" onclick="openLetter()"></div>
+
+        <p>Klik amplopnya untuk membuka surat 💌</p>
+
+        <div class="letter" id="letter">
+            <h2 style="color:var(--pink-dark); margin-bottom:20px;">
+                Untuk Cantika 💗
+            </h2>
+            <p id="typedLetter"></p>
+
+            <br>
+            <p style="text-align:right;">
+                With love,<br>
+                Seseorang yang selalu mendoakanmu 🌷
+            </p>
+
+            <br>
+            <button class="btn" onclick="window.print()">
+                Simpan Surat sebagai PDF
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+    <div class="container">
+        <div class="section-title">
+            <h2>Our Little Memories</h2>
+            <p>Beberapa kenangan yang layak untuk dikenang 📸</p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="photo-card">
+                <img src="assets/foto1.jpeg" alt="Kenangan pertama"
+                onerror="this.src='https://placehold.co/500x400/f9d8e4/9c5570?text=Foto+Kenangan+1'">
+                <p>Little Moments ♡</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="assets/foto2.jpeg" alt="Kenangan kedua"
+                onerror="this.src='https://placehold.co/500x400/f9d8e4/9c5570?text=Foto+Kenangan+2'">
+                <p>Sweet Memories ♡</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="assets/foto3.jpeg" alt="Kenangan ketiga"
+                onerror="this.src='https://placehold.co/500x400/f9d8e4/9c5570?text=Foto+Kenangan+3'">
+                <p>Forever Remember ♡</p>
+            </div>
+        </div>
+
+        <div class="slideshow">
+            <h3 style="margin:30px 0 15px;">Memory Slideshow</h3>
+            <img class="slide-image" id="slideImage"
+            src="assets/foto1.jpeg"
+            onerror="this.src='https://placehold.co/500x300/f9d8e4/9c5570?text=Our+Memory'">
+            <br><br>
+            <button class="btn" onclick="previousSlide()">❮</button>
+            <button class="btn" onclick="nextSlide()">❯</button>
+            <button class="btn btn-outline" id="slideToggle" onclick="toggleSlide()">Pause</button>
+        </div>
+    </div>
+</section>
+
+<!-- TIMELINE -->
+<section style="background:var(--pink-light);" id="timeline">
+    <div class="container">
+        <div class="section-title">
+            <h2>Little Friendship Timeline</h2>
+            <p>Perjalanan dan cerita yang menjadi kenangan.</p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>Awal Cerita 🌷</h3>
+                <p>Semua cerita indah selalu punya awal yang sederhana.</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Momen Berharga 💗</h3>
+                <p>Terima kasih untuk setiap tawa dan cerita yang pernah dibagikan.</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Hari Ini 🎂</h3>
+                <p>Hari ketika seseorang yang luar biasa bertambah usia.</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>More Memories Ahead ✨</h3>
+                <p>Semoga masih banyak cerita baik yang menunggu di depan.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CAKE -->
+<section class="cake-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Make A Wish! 🎂</h2>
+            <p>Jangan lupa buat satu harapan terbaikmu.</p>
+        </div>
+
+        <div class="candles">
+            <button class="candle" onclick="blowCandle(this)">🕯️</button>
+            <button class="candle" onclick="blowCandle(this)">🕯️</button>
+            <button class="candle" onclick="blowCandle(this)">🕯️</button>
+        </div>
+
+        <div class="cake">🎂</div>
+
+        <button class="btn" onclick="celebrate()">
+            Celebrate! 🎉
+        </button>
+
+        <p class="cake-note" id="cakeNote">
+            Klik lilin untuk memadamkannya!
+        </p>
+    </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+    <div class="container">
+        <div class="section-title">
+            <h2>Little Friendship Quiz</h2>
+            <p>Yuk, jawab pertanyaan kecil ini!</p>
+        </div>
+
+        <div class="quiz-card">
+            <h3>Siapa yang sedang berulang tahun?</h3>
+
+            <button class="quiz-option" onclick="answerQuiz(false)">
+                A. Taylor Swift
+            </button>
+
+            <button class="quiz-option" onclick="answerQuiz(true)">
+                B. Cantika Intan Ivana
+            </button>
+
+            <button class="quiz-option" onclick="answerQuiz(false)">
+                C. Barbie
+            </button>
+
+            <p id="quizResult"></p>
+        </div>
+    </div>
+</section>
+
+<!-- GIFT -->
+<section style="background:var(--pink-light);" id="gift">
+    <div class="container">
+        <div class="section-title">
+            <h2>Choose Your Little Gift 🎁</h2>
+            <p>Pilih salah satu kotak hadiah di bawah ini!</p>
+        </div>
+
+        <div class="gift-grid">
+            <button class="gift" onclick="openGift(0)">
+                🎁
+                <p>Gift 1</p>
+            </button>
+
+            <button class="gift" onclick="openGift(1)">
+                🎀
+                <p>Gift 2</p>
+            </button>
+
+            <button class="gift" onclick="openGift(2)">
+                💝
+                <p>Gift 3</p>
+            </button>
+        </div>
+
+        <div class="gift-result" id="giftResult"></div>
+    </div>
+</section>
+
+<!-- RANDOM MESSAGE -->
+<section id="random-message" style="background:var(--pink-light);">
+    <div class="container">
+        <div class="section-title">
+            <h2>A Little Surprise For You 💌</h2>
+            <p>Klik tombolnya dan temukan pesan spesial untuk hari ini!</p>
+        </div>
+
+        <div class="quiz-card">
+            <div style="font-size:55px; margin-bottom:15px;">💗</div>
+            <h3>Special Message</h3>
+            <p id="randomText" style="line-height:1.8; min-height:55px;">
+                Ada pesan kecil yang menunggumu...
+            </p>
+            <br>
+            <button class="btn" onclick="randomMessage()">
+                Buka Pesan Kejutan ✨
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- WISHES -->
+<section id="wishes">
+    <div class="container">
+        <div class="section-title">
+            <h2>20 Wishes For Your 20th</h2>
+            <p>Dua puluh harapan baik untuk usia yang baru. 💗</p>
+        </div>
+
+        <div class="wishes" id="wishesList"></div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2 style="color:var(--pink-dark);">Happy 20th Birthday, Cantika! 💗</h2>
+    <p>Semoga bahagia selalu menyertaimu.</p>
+    <p>Made with love ♡</p>
+    <p style="margin-top:10px;">© Birthday Surprise 2026</p>
+</footer>
+
+<script>
+
+/* SURAT UCAPAN */
+
+const letterText = `Hai,
+
+Mungkin ini ada sedikit kata-kata untuk seseorang yang sudah seperti adek aku sendiri.
+
+Halo anak cantik, sesuai nama kamu, Cantika. Gimana hari-hari mu? Oh iya, sekarang udah 20 tahun aja nih yee. Selamat ulang tahun, bestiee!
+
+Semoga di umur yang baru ini banyak kabar baik yang Allah berikan. Aamiin. Doaku senantiasa menyertaimu.
+
+Ingat, umur boleh nambah tapi ketawa recehnya jangan sampai hilang.
+
+Di balik wajah ceriamu, aku tahu kamu adalah anak terakhir yang sedang berjuang keras demi masa depan dan membanggakan orang tua.
+
+Terima kasih selalu jadi pribadi yang tulus, sederhana, dan gak pernah neko-neko.
+
+Semoga semua lelahmu terbayar lunas, dan satu per satu keinginanmu dikabulkan Allah tahun ini.
+
+Terus bahagia ya, Cantika. Jangan lupa memberi ruang untuk dirimu sendiri beristirahat dan menikmati hal-hal kecil yang membuatmu tersenyum.
+
+Happy birthday! Semoga selalu dalam lindungan Allah. 💗`;
+
+let typingStarted = false;
+
+function openLetter() {
+    document.getElementById("envelopeBox").classList.add("open");
+    document.getElementById("letter").classList.add("show");
+
+    if (!typingStarted) {
+        typingStarted = true;
+        typeText();
+    }
+
+    setTimeout(() => {
+        document.getElementById("letter").scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }, 300);
+}
+
+function typeText() {
+    const target = document.getElementById("typedLetter");
+    let index = 0;
+
+    function write() {
+        if (index < letterText.length) {
+            target.textContent += letterText.charAt(index);
+            index++;
+            setTimeout(write, 25);
+        }
+    }
+
+    write();
+}
+
+/* NAVIGASI */
+
+function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+/* DARK MODE */
+
+function toggleDark() {
+    document.body.classList.toggle("dark");
+}
+
+/* SLIDESHOW */
+
+const slides = [
+    "assets/foto1.jpeg",
+    "assets/foto2.jpeg",
+    "assets/foto3.jpeg"
+];
+
+let slideIndex = 0;
+let slideInterval = null;
+
+function showSlide() {
+    const image = document.getElementById("slideImage");
+    image.src = slides[slideIndex];
+
+    image.onerror = function() {
+        this.onerror = null;
+        this.src = "https://placehold.co/500x300/f9d8e4/9c5570?text=Our+Memory";
+    };
+}
+
+function nextSlide() {
+    slideIndex = (slideIndex + 1) % slides.length;
+    showSlide();
+}
+
+function previousSlide() {
+    slideIndex = (slideIndex - 1 + slides.length) % slides.length;
+    showSlide();
+}
+
+function startSlideshow() {
+    if (slideInterval) clearInterval(slideInterval);
+
+    slideInterval = setInterval(nextSlide, 3000);
+    document.getElementById("slideToggle").textContent = "Pause";
+}
+
+function toggleSlide() {
+    if (slideInterval) {
+        clearInterval(slideInterval);
+        slideInterval = null;
+        document.getElementById("slideToggle").textContent = "Play";
+    } else {
+        startSlideshow();
+    }
+}
+
+startSlideshow();
+
+/* LILIN KUE */
+
+let blownCandles = 0;
+
+function blowCandle(button) {
+    if (button.textContent === "🕯️") {
+        button.textContent = "💨";
+        blownCandles++;
+
+        if (blownCandles === 3) {
+            document.getElementById("cakeNote").textContent =
+                "Yeay! Sekarang waktunya membuat harapan! 💗";
+        }
+    }
+}
+
+/* CONFETTI */
+
+function celebrate() {
+    for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.background =
+            ["#f4a6bd", "#f8d7a8", "#c8b6ff", "#ffffff"][
+                Math.floor(Math.random() * 4)
+            ];
+        confetti.style.animationDuration =
+            (Math.random() * 2 + 2) + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 4000);
+    }
+
+    document.getElementById("cakeNote").textContent =
+        "HAPPY BIRTHDAY CANTIKA! 🎉💗";
+}
+
+/* KUIS */
+
+function answerQuiz(correct) {
+    const result = document.getElementById("quizResult");
+
+    if (correct) {
+        result.textContent = "Benar sekali! Tentu saja Cantika! 💗";
+        result.style.color = "#dc7899";
+        celebrate();
+    } else {
+        result.textContent = "Hehe, coba lagi ya! 😆";
+        result.style.color = "#dc7899";
+    }
+}
+
+/* HADIAH */
+
+const gifts = [
+    "Hadiah pertama: Semoga semua impianmu satu per satu menjadi kenyataan. 🌷",
+    "Hadiah kedua: Semoga selalu dikelilingi orang-orang baik dan tulus. 💗",
+    "Hadiah ketiga: Semoga setiap langkahmu selalu diberi kemudahan oleh Allah. ✨"
+];
+
+function openGift(index) {
+    document.getElementById("giftResult").textContent = gifts[index];
+}
+
+/* 20 HARAPAN */
+
+const wishes = [
+    "Semoga selalu sehat.",
+    "Semoga panjang umur dan berkah.",
+    "Semoga rezekimu dilancarkan.",
+    "Semoga semua cita-citamu tercapai.",
+    "Semoga selalu membahagiakan orang tua.",
+    "Semoga dipertemukan dengan orang baik.",
+    "Semoga selalu diberi ketenangan.",
+    "Semoga tidak mudah menyerah.",
+    "Semoga semua urusan dipermudah.",
+    "Semoga selalu bersyukur.",
+    "Semoga mendapatkan banyak kabar baik.",
+    "Semoga selalu percaya diri.",
+    "Semoga setiap usahamu membuahkan hasil.",
+    "Semoga selalu dalam lindungan Allah.",
+    "Semoga bahagia dengan hal sederhana.",
+    "Semoga selalu dikuatkan.",
+    "Semoga banyak pengalaman berharga.",
+    "Semoga semakin dekat dengan impian.",
+    "Semoga hidupmu dipenuhi keberkahan. 💗"
+];
+
+const wishesList = document.getElementById("wishesList");
+
+wishes.forEach((wish, index) => {
+    const item = document.createElement("div");
+    item.className = "wish";
+    item.textContent = (index + 1) + ". " + wish;
+    wishesList.appendChild(item);
+});
+
+/* PESAN ACAK */
+
+const randomMessages = [
+    "Jangan lupa bahagia hari ini, Cantika! 💗",
+    "Kamu sudah melakukan yang terbaik sampai hari ini.",
+    "Semoga semua doa baikmu segera menjadi kenyataan. 🌷",
+    "Jangan terlalu keras pada diri sendiri, ya!",
+    "Terus jadi Cantika yang ceria dan sederhana.",
+    "Kamu hebat karena sudah berjuang sejauh ini. ✨",
+    "Semoga Allah selalu menjaga setiap langkahmu.",
+    "Jangan lupa istirahat dan menikmati hal-hal kecil.",
+    "Semoga tahun ini penuh kejutan yang menyenangkan!",
+    "Ingat, selalu ada banyak alasan untuk bersyukur. 💕",
+    "Semoga satu per satu impianmu segera terwujud.",
+    "Tetap jadi pribadi yang tulus dan membawa kebahagiaan. 🌸"
+];
+
+function randomMessage() {
+    const randomIndex = Math.floor(Math.random() * randomMessages.length);
+    document.getElementById("randomText").textContent = randomMessages[randomIndex];
+}
+
+/* HATI MELAYANG */
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = ["💗", "💕", "🌸", "♡"][
+        Math.floor(Math.random() * 4)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 18 + 15) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 1200);
+
+/* SCROLL PROGRESS */
+
+window.addEventListener("scroll", () => {
+    const scrollTop = document.documentElement.scrollTop;
+    const height =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+
+    const progress = height > 0 ? (scrollTop / height) * 100 : 0;
+
+    document.getElementById("progress").style.width =
+        progress + "%";
+});
+
+</script>
+
+</body>
+</html>
